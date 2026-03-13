@@ -1,0 +1,121 @@
+@font-face {
+    font-family: 'FinalFantasy';
+    src: url('font/Final-Fantasy.ttf') format('truetype');
+    font-display: swap;
+}
+
+* {
+    font-family: 'FinalFantasy', sans-serif !important;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    margin: 0; padding: 0; background: #000; color: white;
+    display: flex; justify-content: center; align-items: center; min-height: 100vh;
+    overflow: hidden;
+}
+
+.main-container {
+    display: flex; width: 1100px; height: 650px; gap: 20px;
+    position: relative;
+}
+
+/* --- CURSEUR (GANT) --- */
+#menu-cursor {
+    position: absolute;
+    width: 45px;
+    z-index: 100;
+    pointer-events: none;
+    display: none;
+    filter: drop-shadow(2px 2px 2px black);
+    animation: fingerMove 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes fingerMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-8px); }
+}
+
+/* --- COLONNE GAUCHE --- */
+.left-column { width: 70%; display: flex; flex-direction: column; gap: 3px; }
+
+.top-bar, .mid-bar, .big-box, .bottom-bar {
+    background-size: 100% 100% !important;
+    position: relative; padding: 15px 25px;
+    text-shadow: 2px 2px 2px rgba(0,0,0,0.8);
+}
+
+.top-bar { height: 80px; background: url('images/Title.png'); display: flex; flex-direction: column; justify-content: center; }
+.mid-bar { height: 80px; background: url('images/Lignes.png'); margin: 0 1.5%; }
+.big-box { height: 200px; background: url('images/Cadre.png'); margin: 0 1.5%; }
+.bottom-bar { height: 60px; background: url('images/Title.png'); }
+
+.menu-label-main { display: block; font-size: 0.85em; color: #aaa; margin-bottom: 2px; }
+.menu-label-sub { font-size: 1.15em; line-height: 1.2; display: block; max-width: 95%; }
+
+.char-row { display: flex; align-items: center; justify-content: space-between; }
+.statut-tag { position: absolute; top: 6px; left: 25px; font-size: 0.7em; color: #888; }
+.char-name { font-size: 2em; margin-top: 8px; }
+.char-stats { font-size: 1.4em; letter-spacing: 1px; }
+.pv-label { font-size: 0.8em; margin-left: 10px; }
+.highlight { color: #ffff44 !important; } 
+
+.reserve-container { padding-top: 35px; }
+.reserve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.res-name { font-size: 1.5em; }
+.res-stats { font-size: 1.1em; color: #ddd; }
+
+/* --- COLONNE DROITE --- */
+.right-column { width: 30%; display: flex; flex-direction: column; gap: 15px; }
+.top-box {
+    height: 480px; background: url('images/Col1.png'); background-size: 100% 100%;
+    padding: 20px 30px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.bottom-box { height: 125px; background: url('images/Col1.png'); background-size: 100% 100%; padding: 20px; }
+
+.menu-link {
+    text-decoration: none; color: white !important; font-size: 1.5em;
+    padding-left: 10px; display: block;
+}
+.menu-link:hover { color: #ffff44 !important; }
+
+.stats-info { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
+.info-row { font-size: 1.3em; width: 100%; text-align: right; }
+.gil-row { font-size: 1.6em; margin-top: 8px; }
+
+/* Désactiver le soulignement des liens personnages */
+.char-select, .reserve-unit {
+    text-decoration: none;
+    display: flex;
+    transition: background 0.2s;
+}
+
+/* Effet au survol des blocs de gauche */
+.mid-bar.menu-link:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Si le texte est déjà jaune (highlight), il devient Orange au survol */
+.highlight:hover, .menu-link:hover .highlight {
+    color: #ffaa00 !important; 
+}
+
+/* Le gant doit être un peu plus à gauche pour les blocs larges */
+.char-select.menu-link:hover ~ #menu-cursor {
+    transform: translateX(-10px);
+}
+/* Désactive l'apparence des liens pour les menus non-accessibles dans Associer */
+.menu-link.disabled {
+    opacity: 0.3;
+    color: #888 !important; /* Gris foncé */
+    text-shadow: none;      /* On retire l'ombre pour qu'ils s'effacent */
+    pointer-events: none;   /* Interdit le survol et le clic */
+}
+
+/* On retire le soulignement par défaut des blocs personnages */
+.mid-bar.menu-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FFVIII Menu Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <img src="images/cursor.png" id="menu-cursor" alt="cursor">
+
+        <div class="left-column">
+            <div class="top-bar">
+                <span id="help-title" class="menu-label-main">Menu</span>
+                <span id="help-text" class="menu-label-sub">Choisissez un menu</span>
+            </div>
+
+            <div class="mid-bar char-row">
+                <span class="statut-tag">STATUT</span>
+                <span class="char-name">Linoa</span>
+                <span class="char-stats">Nv 47 <span class="pv-label">PV</span> 3879 / 5955</span>
+            </div>
+
+            <div class="mid-bar char-row">
+                <span class="statut-tag">STATUT</span>
+                <span class="char-name">Squall</span>
+                <span class="char-stats">Nv 100 <span class="pv-label">PV</span> 3560 / 7265</span>
+            </div>
+
+            <div class="mid-bar char-row">
+                <span class="statut-tag">STATUT</span>
+                <span class="char-name highlight">Zell</span>
+                <span class="char-stats highlight">Nv 47 <span class="pv-label">PV</span> 106 / 5299</span>
+            </div>
+
+            <div class="big-box reserve-container">
+                <div class="reserve-grid">
+                    <div class="reserve-unit">
+                        <span class="res-name">Irvine</span>
+                        <span class="res-stats">Nv 45 PV 1801</span>
+                    </div>
+                    <div class="reserve-unit">
+                        <span class="res-name">Quistis</span>
+                        <span class="res-stats">Nv 46 PV 1979</span>
+                    </div>
+                    <div class="reserve-unit">
+                        <span class="res-name">Selphie</span>
+                        <span class="res-stats">Nv 45 PV 1848</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-bar"></div>
+        </div>
+
+        <div class="right-column">
+            <div class="top-box menu-list">
+                <a href="Associer.html" class="menu-link" data-title="Associer" data-help="Menu associer, pour associer les g-forces puis magies et capacitées aux personnages">Associer</a>
+                <a href="Objets.html" class="menu-link" data-title="Objets" data-help="Liste de vos objets">Objets</a>
+                <a href="Magie.html" class="menu-link" data-title="Magie" data-help="Liste des magies par personnages, Echange et suppression possible.">Magie</a>
+                <a href="situation.html" class="menu-link" data-title="Situation" data-help="Situation d'un personnage , limites break connus et statut">situation</a>
+                <a href="G-force.html" class="menu-link" data-title="G-Force" data-help="Liste de vos g-forces , choisir les capacités à apprendre">G-force</a>
+                <a href="Capacité.html" class="menu-link" data-title="Capacité" data-help="Liste des capacité de terrain utilisable en dehors des combats">Capacité</a>
+                <a href="remplacer.html" class="menu-link" data-title="Remplacer" data-help="Intervertir magies, associations de deux personnages">remplacer</a>
+                <a href="Cartes.html" class="menu-link" data-title="Cartes" data-help="Liste de vos cartes">Cartes</a>
+                <a href="Config.html" class="menu-link" data-title="Config" data-help="Menu de configuration du jeu">Config</a>
+                <a href="Tutorial.html" class="menu-link" data-title="Tutorial" data-help="Tutorial et tests seeds">Tutorial</a>
+                <a href="#" class="menu-link" data-title="Sauver" data-help="Sauvegarder , disponibles sur la mapemonde ou via un PDS">Sauver</a>                
+            </div>
+
+            <div class="bottom-box stats-info">
+                <div class="info-row">DUREE <span class="val">43:45</span></div>
+                <div class="info-row">SeeD N.29</div>
+                <div class="info-row gil-row">8417500G</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
